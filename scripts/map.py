@@ -11,8 +11,9 @@ def fmt_topics(topics):
     return "\n".join(f'- {{"id":"{t["topic_id"]}","name":"{t["name"]}","desc":"{t["desc"]}"}}' for t in topics)
 
 
-def run(client: LLMClient, topics, args):
-    cfg = load_config()
+def run(client: LLMClient, topics, args, *, cfg=None):
+    if cfg is None:
+        cfg = load_config()
     user = PROMPT.replace("{TOPICS}", fmt_topics(topics))
     resp = client.complete(
         "你是数字保存评估助手。", user,

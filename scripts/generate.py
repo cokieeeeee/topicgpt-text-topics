@@ -17,8 +17,9 @@ def fmt_sample(paras):
     return "\n\n".join(f"[P{i+1}] {p['text']}" for i, p in enumerate(paras))
 
 
-def run(client: LLMClient, prep, args):
-    cfg = load_config()
+def run(client: LLMClient, prep, args, *, cfg=None):
+    if cfg is None:
+        cfg = load_config()
     random.seed(cfg["seed"])
     topics = []
     n_seen = 0

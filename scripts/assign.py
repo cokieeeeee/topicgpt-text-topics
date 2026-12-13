@@ -15,8 +15,9 @@ def fmt_paras(paras):
     return "\n".join(f"{{'para_id':'{str(p['para_id'])}','text':'{p['text'][:200].replace(chr(39),'')}'}}" for p in paras)
 
 
-def run(client: LLMClient, prep, topics, args):
-    cfg = load_config()
+def run(client: LLMClient, prep, topics, args, *, cfg=None):
+    if cfg is None:
+        cfg = load_config()
     table = fmt_table(topics)
     out = []
     batch = cfg["assign_batch"]
